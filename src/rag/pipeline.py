@@ -68,11 +68,32 @@ class RAGPipeline:
         self.encoder = SentenceTransformer(embed_model_path)
         self.qdrant = QdrantClient(path=self.qdrant_path)
 
-        # Load chunks for BM25 hybrid search
+        # Load chunks for BM25 hybrid search and Qdrant auto-initialization
         self.chunks: list[dict[str, str]] = []
         if self.chunks_path.exists():
             with self.chunks_path.open("r", encoding="utf-8") as f:
                 self.chunks = [json.loads(line) for line in f if line.strip()]
+
+        if not self.qdrant.collection_exists(self.collection_name) and self.chunks:
+            from qdrant_client.models import Distance, PointStruct, VectorParams
+
+            vectors = self.encoder.encode(
+                [c["text"] for c in self.chunks],
+                show_progress_bar=False,
+            )
+            self.qdrant.create_collection(
+                collection_name=self.collection_name,
+                vectors_config=VectorParams(size=len(vectors[0]), distance=Distance.COSINE),
+            )
+            points = [
+                PointStruct(id=idx, vector=vec.tolist(), payload=chunk)
+                for idx, (chunk, vec) in enumerate(zip(self.chunks, vectors))
+            ]
+            self.qdrant.upsert(collection_name=self.collection_name, points=points)
+            print(
+                f"[RAGPipeline] Created and populated collection '{self.collection_name}' with {len(self.chunks)} chunks."
+            )
+
         self.bm25 = (
             BM25Okapi([c["text"].lower().split() for c in self.chunks])
             if self.chunks and self.mode == "hybrid"
