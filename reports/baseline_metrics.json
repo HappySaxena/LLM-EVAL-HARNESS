@@ -1,0 +1,10 @@
+{
+  "experiment": "baseline_dense_qwen27b",
+  "num_samples": 30,
+  "avg_context_recall": 0.7083,
+  "avg_abstention_acc": 0.8,
+  "avg_faithfulness": 0.9333,
+  "format_compliance": 0.2,
+  "p95_latency_ms": 29917.44,
+  "total_tokens": 36149
+}

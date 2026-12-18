@@ -1,0 +1,31 @@
+experiment_name: "baseline_dense_qwen27b"
+corpus_dir: "data/raw"
+gold_dataset_path: "data/processed/gold_dataset_v1.jsonl"
+baseline_metrics_path: "reports/baseline_metrics.json"
+
+chunking:
+  chunk_size: 512
+  chunk_overlap: 64
+
+retrieval:
+  mode: "dense"          # "dense" | "hybrid"
+  embedding_model: "models/bge-small-en-v1.5"
+  top_k: 5
+  use_reranker: false
+  reranker_model: "BAAI/bge-reranker-base"
+
+generation:
+  model: "groq/qwen/qwen3.8-27b"
+  temperature: 0.0
+  prompt_version: "v1"
+
+judges:
+  judge_a: "groq/openai/gpt-oss-120b"
+  judge_b: "groq/openai/gpt-oss-20b"
+  temperature: 0.0
+
+thresholds:
+  min_faithfulness: 0.80
+  min_context_recall: 0.75
+  min_format_compliance: 0.98
+  max_faithfulness_drop: 0.03

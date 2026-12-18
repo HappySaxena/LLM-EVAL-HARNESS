@@ -1,0 +1,11 @@
+{
+  "num_samples": 20,
+  "judge_a": "groq/openai/gpt-oss-120b",
+  "judge_b": "groq/openai/gpt-oss-20b",
+  "cohen_kappa": {
+    "judge_a_vs_human": 0.9,
+    "judge_b_vs_human": 1.0,
+    "judge_a_vs_judge_b": 0.9
+  },
+  "reliable_threshold": 0.7
+}

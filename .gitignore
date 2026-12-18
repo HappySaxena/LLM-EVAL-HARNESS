@@ -1,0 +1,43 @@
+# Secrets & Environment Files
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python & uv Artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+
+# Local Vector DB, Eval & ML Caches
+qdrant_storage/
+qdrant_db/
+local_qdrant/
+data/processed/qdrant_db/
+.cache/
+huggingface/
+.deepeval/
+*.bin
+*.safetensors
+*.onnx
+
+# Large Raw PDFs (keep processed gold/calibration datasets & reports tracked)
+data/raw/*.pdf
+!data/processed/gold_dataset_v1.jsonl
+!data/processed/human_calibration.jsonl
+!reports/*.json
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

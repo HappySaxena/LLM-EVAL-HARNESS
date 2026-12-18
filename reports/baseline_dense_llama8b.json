@@ -1,0 +1,38 @@
+{
+  "summary": {
+    "experiment": "baseline_dense_llama8b",
+    "num_samples": 2,
+    "avg_context_recall": 0.0,
+    "avg_abstention_acc": 1.0,
+    "avg_faithfulness": 1.0,
+    "format_compliance": 1.0,
+    "p95_latency_ms": 2135.64,
+    "total_tokens": 3186
+  },
+  "details": [
+    {
+      "id": "eval_0001",
+      "category": "factual",
+      "context_recall": 0.0,
+      "abstention_acc": 1.0,
+      "faithfulness": 1,
+      "faithfulness_reason": "All claims about being fully end-to-end, one-stage, no post-processing, and outperforming two-stage methods are directly stated in the context.",
+      "format_ok": 1.0,
+      "latency_ms": 2211.88,
+      "prompt_tokens": 1122,
+      "completion_tokens": 635
+    },
+    {
+      "id": "eval_0002",
+      "category": "unanswerable",
+      "context_recall": null,
+      "abstention_acc": 1.0,
+      "faithfulness": null,
+      "faithfulness_reason": "Skipped: model abstained / no answer generated",
+      "format_ok": 1.0,
+      "latency_ms": 687.16,
+      "prompt_tokens": 1138,
+      "completion_tokens": 291
+    }
+  ]
+}
