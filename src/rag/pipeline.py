@@ -60,7 +60,7 @@ class RAGPipeline:
         self.top_k = retrieval_cfg.get("top_k", 5)
         self.use_reranker = retrieval_cfg.get("use_reranker", False)
 
-        # Load local embedding model & Qdrant client (fall back to HF ID if weights are missing)
+        # Load embedding model & Qdrant client (fall back to HF Hub ID if local weights are missing)
         embed_model_path = _resolve_model_path(
             retrieval_cfg.get("embedding_model", "models/bge-small-en-v1.5"),
             "BAAI/bge-small-en-v1.5",
@@ -113,7 +113,7 @@ class RAGPipeline:
             for hit in dense_hits
         ]
 
-        # 2. Optional BM25 hybrid merge (simple Reciprocal Rank Fusion / dedup)
+        # 2. Optional BM25 hybrid merge (simple dedup)
         if self.mode == "hybrid" and self.bm25 is not None:
             tokenized = query.lower().split()
             scores = self.bm25.get_scores(tokenized)
