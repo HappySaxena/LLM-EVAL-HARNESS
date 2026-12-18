@@ -34,6 +34,20 @@ def extract_json_object(raw_text: str) -> str:
     return text
 
 
+def _resolve_model_path(model_path: str, hf_fallback: str) -> str:
+    """Return local model path if weights exist; otherwise fall back to Hugging Face ID for local paths."""
+    local_dir = Path(model_path)
+    has_weights = (local_dir / "model.safetensors").is_file() or (local_dir / "pytorch_model.bin").is_file()
+    if has_weights:
+        return model_path
+    is_local_path = (
+        local_dir.exists()
+        or model_path.startswith(("models/", "models\\", "./", ".\\", "/"))
+        or local_dir.is_absolute()
+    )
+    return hf_fallback if is_local_path else model_path
+
+
 class RAGPipeline:
     def __init__(self, config: dict[str, Any]):
         self.config = config
@@ -46,8 +60,11 @@ class RAGPipeline:
         self.top_k = retrieval_cfg.get("top_k", 5)
         self.use_reranker = retrieval_cfg.get("use_reranker", False)
 
-        # Load local embedding model & Qdrant client
-        embed_model_path = retrieval_cfg.get("embedding_model", "models/bge-small-en-v1.5")
+        # Load local embedding model & Qdrant client (fall back to HF ID if weights are missing)
+        embed_model_path = _resolve_model_path(
+            retrieval_cfg.get("embedding_model", "models/bge-small-en-v1.5"),
+            "BAAI/bge-small-en-v1.5",
+        )
         self.encoder = SentenceTransformer(embed_model_path)
         self.qdrant = QdrantClient(path=self.qdrant_path)
 
@@ -63,8 +80,12 @@ class RAGPipeline:
         )
 
         # Optional reranker (loaded only when enabled in YAML)
+        reranker_model_path = _resolve_model_path(
+            retrieval_cfg.get("reranker_model", "BAAI/bge-reranker-base"),
+            "BAAI/bge-reranker-base",
+        )
         self.reranker = (
-            CrossEncoder(retrieval_cfg.get("reranker_model", "BAAI/bge-reranker-base"))
+            CrossEncoder(reranker_model_path)
             if self.use_reranker
             else None
         )
