@@ -15,7 +15,7 @@ retrieval:
   reranker_model: "BAAI/bge-reranker-base"
 
 generation:
-  model: "groq/qwen/qwen3.8-27b"
+  model: "groq/llama-3.1-8b-instant"
   temperature: 0.0
   prompt_version: "v1"
 
